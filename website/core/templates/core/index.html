@@ -1,129 +1,83 @@
-{% extends 'core/base.html' %}
-
+{% extends "core/base.html" %}
 {% load static %}
-
 
 {% block content %}
 
-<!-- banner section -->
-<section class="section-gap" style="padding-top: 0;">
-  <div class="container-xxl">
-      <!-- Text Content -->
-      <div class="banner-container">
-          <div class="content">
-              <span class="subtitle">Exploring the world of Python and Django ecosystem.</span>
-              <h1>PyChronicles with Anna</h1>
-              <p>I am software engineer, conference organiser and community leader in the Python/Django community. 
-                I love working with Python and Django for web development and sharing my knowledge with others through 
-                technical writing. I am currently pursuing a MSc in Software Engineering at Blekinge Institute of Technology in Sweden 
-              courtesy of the Swedish Institute Global Professionals Scholarship.</p>
-              <div class="social-links">
-                {% include "core/includes/socials.html" %}
-              </div>
-          </div>
-
-          <!-- Image and Labels -->
-          <div class="image-wrapper">
-              <img class="banner-image" src="{% static 'images/bannger1.png' %}" alt="Person">
-              <img class="background-element" src="{% static 'images/background-element.png' %}" alt="background-element">
-              <div class="label top">Software Engineer</div>
-              <div class="label bottom-left">Django Girls Foundation Fundraising Coordinator/Trustee</div>
-              <div class="label bottom-right">Former President, Django Software Foundation</div>
-          </div>
-      </div>
-  </div>
-</section>
-
-<!-- about section -->
-<section class="section-gap">
-  <div class="container-xxl">
-      <div class="about-section">
-          <img class="background-element1" src="{% static 'images/background-element1.png' %}" alt="">
-          <div class="about-images">
-              <img class="drop-shadow-c" src="{% static 'images/python-section.png' %}" alt="">
-              <img class="drop-shadow-c" src="{% static 'images/day-2-chilling.jpg' %}" alt="">
-          </div>
-          <div class="about-content">
-              <h2 class="s-title">Unveiling my adventures with Python!</h2>
-              <p>I have used Python for 8 years now, and during that time I have learnt 
-                a lot and travelled because of Python. I think it's high time I shared those adventures 
-                with you and documented them here for posterity! </p>
-                
-              <div class="label" style="position: initial;margin-top: 2rem;"><span>15+</span> Years Experience in the ICT industry
-              </div>
-          </div>
-      </div>
-  </div>
-</section>
-
-<!-- work -->
-<section class="section-gap">
-  <div class="container-xxl">
-      <div class="section-heading">
-          <h2 class="heading s-title">What I do</h2>
-          <p>I organise and speak at open-source events. My favourite conference is DjangoCon 
-            Africa, which I chaired the first two editions of in 2023 and 2025. Below is some of 
-            my work!</p>
-      </div>
-      <div class="row">
-          <div class="col-md-4">
-              <div class="work-card drop-shadow-c">
-                  <img src="{% static 'images/closing-remarks.jpg' %}" alt="">
-                  <h3 class="sub-headingtitle">Software Engineer</h3>
-                  <p>
-                    I have worked as a freelance software engineer for many years, combining that with ICT 
-                    advisory services. I develop websites and do DevOps for my clients, utilising my previous 
-                    systems administration skills. I also maintain the Django Girls resources by writing code 
-                    and handling the Ops side for the Django Girls Foundation.
-                  </p>
-                  <a class="s-link" href="">See my work <svg xmlns="http://www.w3.org/2000/svg" width="12"
-                          height="10" viewBox="0 0 12 10" fill="none">
-                          <path
-                              d="M9.793 4.4999H0.5C0.367392 4.4999 0.240215 4.55258 0.146447 4.64635C0.0526785 4.74011 0 4.86729 0 4.9999C0 5.13251 0.0526785 5.25968 0.146447 5.35345C0.240215 5.44722 0.367392 5.4999 0.5 5.4999H9.793L6.146 9.1459C6.05211 9.23979 5.99937 9.36712 5.99937 9.4999C5.99937 9.63267 6.05211 9.76001 6.146 9.8539C6.23989 9.94779 6.36722 10.0005 6.5 10.0005C6.63278 10.0005 6.76011 9.94779 6.854 9.8539L11.354 5.3539C11.4006 5.30745 11.4375 5.25228 11.4627 5.19153C11.4879 5.13079 11.5009 5.06567 11.5009 4.9999C11.5009 4.93413 11.4879 4.86901 11.4627 4.80827C11.4375 4.74752 11.4006 4.69234 11.354 4.6459L6.854 0.145899C6.76011 0.0520124 6.63278 -0.000732422 6.5 -0.000732422C6.36722 -0.000732422 6.23989 0.0520124 6.146 0.145899C6.05211 0.239786 5.99937 0.367123 5.99937 0.499899C5.99937 0.632675 6.05211 0.760013 6.146 0.853899L9.793 4.4999Z"
-                              fill="black" />
-                      </svg></a>
-              </div>
-          </div>
-          <div class="col-md-4">
-              <div class="work-card drop-shadow-c">
-                  <img src="{% static 'images/django-girls-swag.jpg' %}" alt="">
-                  <h3 class="sub-headingtitle">Fundraising Coordinator/Trustee</h3>
-                  <p>
-                    I coordinate with both prospective and current sponsors for the Django Girls Foundation to 
-                    ensure it receives adequate funding. Additionally, I give talks and lead sprints at conferences 
-                    on behalf of the foundation to keep the community of volunteers engaged and encourage more 
-                    contributions to its open-source resources.
-                  </p>
-                  <a class="s-link" href="">See my work <svg xmlns="http://www.w3.org/2000/svg" width="12"
-                          height="10" viewBox="0 0 12 10" fill="none">
-                          <path
-                              d="M9.793 4.4999H0.5C0.367392 4.4999 0.240215 4.55258 0.146447 4.64635C0.0526785 4.74011 0 4.86729 0 4.9999C0 5.13251 0.0526785 5.25968 0.146447 5.35345C0.240215 5.44722 0.367392 5.4999 0.5 5.4999H9.793L6.146 9.1459C6.05211 9.23979 5.99937 9.36712 5.99937 9.4999C5.99937 9.63267 6.05211 9.76001 6.146 9.8539C6.23989 9.94779 6.36722 10.0005 6.5 10.0005C6.63278 10.0005 6.76011 9.94779 6.854 9.8539L11.354 5.3539C11.4006 5.30745 11.4375 5.25228 11.4627 5.19153C11.4879 5.13079 11.5009 5.06567 11.5009 4.9999C11.5009 4.93413 11.4879 4.86901 11.4627 4.80827C11.4375 4.74752 11.4006 4.69234 11.354 4.6459L6.854 0.145899C6.76011 0.0520124 6.63278 -0.000732422 6.5 -0.000732422C6.36722 -0.000732422 6.23989 0.0520124 6.146 0.145899C6.05211 0.239786 5.99937 0.367123 5.99937 0.499899C5.99937 0.632675 6.05211 0.760013 6.146 0.853899L9.793 4.4999Z"
-                              fill="black" />
-                      </svg></a>
-              </div>
-          </div>
-          <div class="col-md-4">
-              <div class="work-card drop-shadow-c">
-                  <img src="{% static 'images/opening-remarks.jpg' %}" alt="">
-                  <h3 class="sub-headingtitle">Community and Conferences </h3>
-                  <p> I am the chair of the DjangoCon Africa organising committee and led the organisation of DjangoCon Africa 2023
-                    and DjangoCon/UbuCon Africa 2025.
-                    I have organised many other events, including PyCon Zimbabwe 2016 and 2017, DjangoCon 
-                    Europe 2018, and several Django Girls events. I have spoken at many PyCon and DjangoCon events across the world
-                  </p>
-                  <a class="s-link" href="">See my work <svg xmlns="http://www.w3.org/2000/svg" width="12"
-                          height="10" viewBox="0 0 12 10" fill="none">
-                          <path
-                              d="M9.793 4.4999H0.5C0.367392 4.4999 0.240215 4.55258 0.146447 4.64635C0.0526785 4.74011 0 4.86729 0 4.9999C0 5.13251 0.0526785 5.25968 0.146447 5.35345C0.240215 5.44722 0.367392 5.4999 0.5 5.4999H9.793L6.146 9.1459C6.05211 9.23979 5.99937 9.36712 5.99937 9.4999C5.99937 9.63267 6.05211 9.76001 6.146 9.8539C6.23989 9.94779 6.36722 10.0005 6.5 10.0005C6.63278 10.0005 6.76011 9.94779 6.854 9.8539L11.354 5.3539C11.4006 5.30745 11.4375 5.25228 11.4627 5.19153C11.4879 5.13079 11.5009 5.06567 11.5009 4.9999C11.5009 4.93413 11.4879 4.86901 11.4627 4.80827C11.4375 4.74752 11.4006 4.69234 11.354 4.6459L6.854 0.145899C6.76011 0.0520124 6.63278 -0.000732422 6.5 -0.000732422C6.36722 -0.000732422 6.23989 0.0520124 6.146 0.145899C6.05211 0.239786 5.99937 0.367123 5.99937 0.499899C5.99937 0.632675 6.05211 0.760013 6.146 0.853899L9.793 4.4999Z"
-                              fill="black" />
-                      </svg></a>
-              </div>
-          </div>
-      </div>
-
-  </div>
-</section>
-
+    <div class="row mb-2">
+        <div class="md:col-8">
+            <h2 class="fs-5xl fw-light fst-italic">
+                Welcome to PyChronicles
+            </h2>
+            <h5 class="text-muted">Software Engineer • Researcher • Open Source Maintainer • Community Leader</h5>
+            <p>Hi, I'm Anna. Through PyChronicles, I document my journey in software engineering, open 
+                source, research, and community building. Whether I'm debugging a tricky Django issue, 
+                exploring software security, or organizing community events, you'll find my thoughts and 
+                experiences here.
+            </p>
+            <p>
+                I’m a software engineer with over 17 years of experience in the ICT industry. My journey 
+                has taken me through software engineering, open source, research, and community building. 
+                But my introduction to the open-source community started with a very long bus ride.
+            </p>
+            <p>
+                In 2016, a friend and I travelled from Harare to Windhoek, Namibia, in a crowded commuter 
+                omnibus. The journey took more than 33 hours each way. We wanted to experience PyCon Namibia 
+                and Django Girls Windhoek so we could bring what we learned home and organise PyCon Zimbabwe 
+                and Django Girls events.
+            </p>
+            <p>
+                I admire people who take long road trips for fun. For us, this one was out of necessity. Our 
+                opportunity grant covered that mode of transport, and we couldn’t afford another option. 
+                It wasn’t the most comfortable journey, but the people I met, the connections I made, and the 
+                experience itself made it worthwhile.
+            </p>
+            <p>
+                Since then, I’ve travelled to and spoken at Python and Django conferences around the world. 
+                I’ve also helped organise events, including PyCon Zimbabwe 2026/2017, DjangoCon Europe 2018, 
+                DjangoCon Africa 2023, and DjangoCon Africa/UbuCon Africa 2025.
+            </p>
+            <p>
+                Along the way, I’ve had opportunities to give back to the communities that welcomed me. From 
+                2018 to 2022, I served on the Django Software Foundation board as a Director, Vice President, 
+                and President, spending two years as President. I’ve also worked with the Django Girls Foundation 
+                since June 2017 and served on its Board of Trustees since August 2020. I started as the Fundraising 
+                Coordinator and now lead the maintenance of its open-source resources.
+            </p>
+            <p>
+                Even after years in these communities, I’m still finding new ways to contribute and learning to 
+                work through self-doubt.
+            </p>
+            <p>
+                From February to April 2026, I joined Team Saturn in Djangonaut Space, working on the Django ORM. 
+                I was also working on my Master’s thesis at the time, and between the pressure of both commitments, 
+                impostor syndrome was never far away.
+            </p>
+            <p>
+                During that time, I made my first code contributions to Django and Django-asv. After years of 
+                contributing to Django in non-code roles, seeing my pull request merged was a huge moment for me. 
+                Special thanks to my navigator, Sarah, and to Jacob for their guidance, and to my captain, Mar, 
+                for the support.
+            </p>
+            <p>
+                There are so many experiences from this journey that I never documented. Through PyChronicles, I 
+                hope to change that by sharing what I’m learning, the places I visit, and the experiences I have 
+                along the way.
+            </p>
+            <p>
+                I’m also planning to publish papers based on my Master’s thesis. My research explores the health 
+                of open-source projects through their exposure to vulnerabilities, and I look forward to sharing 
+                that work here too.
+            </p>
+            <p>
+                Whether I’m working through a technical challenge, exploring software security, or reflecting on a 
+                community event, this is where I’ll share the journey. I hope you’ll enjoy learning with me.
+            </p>
+            <br>
+            <h6 class="text-end"><i>Anna Makarudze</i></h6>
+        </div>
+        <div class="md:col-4">
+            <img class="banner-image" src="{% static 'images/bannger1.png' %}" alt="Person">
+        </div>
+    </div>
 
 {% endblock %}
-

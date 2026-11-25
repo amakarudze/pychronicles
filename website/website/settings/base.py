@@ -51,6 +51,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'core.context_processors.footer_context',
                 'core.context_processors.tags_context',
+                'core.context_processors.blog_context',
             ],
         },
     },
