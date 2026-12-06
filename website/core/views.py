@@ -1,4 +1,4 @@
-
+import json
 import requests
 
 from django.conf import settings
@@ -10,6 +10,9 @@ from django.views.generic import TemplateView
 
 from .blog_api import fetch_blog_posts, fetch_blog_post
 from .forms import ContactForm
+
+
+MEDIA_URL = settings.BLOG_MEDIA_URL
 
 
 class HomePageView(TemplateView):
@@ -62,6 +65,7 @@ class BlogPageView(TemplateView):
 
         context["search_query"] = search
         context["active_tag"] = tag
+        context["media_url"] = MEDIA_URL
 
         return context
 
@@ -74,7 +78,10 @@ class BlogDetailView(TemplateView):
         slug = self.kwargs["slug"]
 
         post = fetch_blog_post(slug)
+        blocks = json.loads(post["text"])
         context["post"] = post
+        context["blocks"] = blocks
+        context["media_url"] = MEDIA_URL
 
         tag = post["tags"][0] if post.get("tags") else None
 
@@ -107,4 +114,3 @@ class ContactPageView(TemplateView):
             return redirect(reverse("contact"))
 
         return render(request, self.template_name, {"form": form})
-

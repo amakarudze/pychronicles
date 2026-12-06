@@ -14,9 +14,11 @@ MIDDLEWARE += [ # noqa: F405
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-STATIC_ROOT = "/var/www/pychronicles/static/"
+STATIC_ROOT = os.environ["STATIC_ROOT"] # noqa: F405
+STATIC_URL = "/blog-static/"
 
 STORAGES = {
     "default": {
@@ -47,3 +49,27 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 SECURE_REFERRER_POLICY = "same-origin"
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+        },
+    },
+    "root": {
+        "handlers": ["console"],
+        "level": "WARNING",
+    },
+    "loggers": {
+        "django": {
+            "handlers": ["console"],
+            "level": os.getenv("DJANGO_LOG_LEVEL", "INFO"), # noqa: F405
+            "propagate": False,
+        },
+    },
+}
+
+MEDIA_ROOT = os.environ["MEDIA_ROOT"] # noqa: F405
+MEDIA_URL = "/media/"

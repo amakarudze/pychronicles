@@ -1,13 +1,12 @@
 services:
   website:
     build: ./website
+    image: amakarudze/pychronicles-website:latest
     env_file: ./website/.env
     environment:
       DJANGO_SETTINGS_MODULE: website.settings.prod
       DJANGO_ENV: prod
     entrypoint: ["./entrypoint.sh"]
-    volumes:
-      - ./static:/var/www/pychronicles/static
     depends_on:
       blog:
         condition: service_started
@@ -15,16 +14,17 @@ services:
       - internal
     ports:
       - "8001:8000"
+    volumes:
+      - /home/deployer/pychronicles/static:/home/deployer/pychronicles/static
 
   blog:
     build: ./blog
+    image: amakarudze/pychronicles-blog:latest
     env_file: ./blog/.env
     environment:
       DJANGO_SETTINGS_MODULE: blog.settings.prod
       DJANGO_ENV: prod
     entrypoint: ["./entrypoint.sh"]
-    volumes:
-      - ./static:/var/www/pychronicles/static
     depends_on:
       blog_db:
         condition: service_healthy
@@ -32,6 +32,9 @@ services:
       - internal
     ports:
       - "8002:8000"
+    volumes:
+      - media_volume:/var/www/pychronicles/media
+      - /home/deployer/pychronicles/static-blog:/home/deployer/pychronicles/static-blog
 
   blog_db:
     image: postgres:18
@@ -55,5 +58,4 @@ networks:
 
 volumes:
   blog_data:
-  static_website:
-  static_blog:
+  media_volume:
