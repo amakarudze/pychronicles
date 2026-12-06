@@ -23,6 +23,6 @@ jobs:
     - working-directory: ./blog
       run: python -Im pip install --user ruff
 
-    - name: Run Ruff for Conveyances
+    - name: Run Ruff for Blog
       working-directory: ./blog
       run: ruff check .
