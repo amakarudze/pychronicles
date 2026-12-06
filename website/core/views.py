@@ -19,6 +19,10 @@ class HomePageView(TemplateView):
     template_name = "core/index.html"
 
 
+class NewHomePageView(TemplateView):
+    template_name = "core/blog-old.html"
+
+
 class AboutPageView(TemplateView):
     template_name = "core/about.html"
 
@@ -28,7 +32,7 @@ class BlogPageView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-    
+
         search = self.request.GET.get("search")
         tag = self.request.GET.get("tag")
 
@@ -43,26 +47,23 @@ class BlogPageView(TemplateView):
                 response.raise_for_status()
                 data = response.json()
 
+            posts = (
+                data.get("results", [])
+                if isinstance(data, dict)
+                else data
+            )
+
+            # Exclude featured posts
+            posts = [
+                post for post in posts
+                if not post.get("featured", False)
+            ]
+
         except requests.RequestException:
-            context["posts"] = []
-            context["featured_post"] = None
+            posts = []
             context["error"] = "Blog service unavailable"
-            return context
 
-        # Handle paginated or plain list responses
-        if isinstance(data, dict):
-            posts = data.get("results", [])
-        else:
-            posts = data
-         
-        if not search:
-            if posts:
-                context["featured_post"] = posts[0]
-                context["posts"] = posts[1:]
-        else:
-            context["featured_post"] = None
-            context["posts"] = posts
-
+        context["posts"] = posts
         context["search_query"] = search
         context["active_tag"] = tag
         context["media_url"] = MEDIA_URL
@@ -114,3 +115,11 @@ class ContactPageView(TemplateView):
             return redirect(reverse("contact"))
 
         return render(request, self.template_name, {"form": form})
+
+
+class SoftwarePageView(TemplateView):
+    template_name = "core/software.html"
+
+
+class SpeakingPageView(TemplateView):
+    template_name = "core/speaking.html"

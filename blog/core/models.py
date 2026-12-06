@@ -61,6 +61,7 @@ class BlogPage(Page):
         'image': {'max_num': 5},
     })
     tags = ClusterTaggableManager(through=BlogPageTag, blank=True)
+    featured = models.BooleanField(default=False)
 
     def main_image(self):
         try: 
@@ -96,6 +97,7 @@ class BlogPage(Page):
         FieldPanel('intro'),
         FieldPanel('text'),
         InlinePanel('gallery_images', label="Gallery images"),
+        FieldPanel('featured'),
     ]
 
 
