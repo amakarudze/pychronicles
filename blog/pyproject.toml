@@ -21,7 +21,8 @@ dependencies = [
     "djangorestframework (>=3.16.1,<4.0.0)",
     "djangorestframework-simplejwt (>=5.5.1,<6.0.0)",
     "whitenoise (>=6.11.0,<7.0.0)",
-    "markdown (>=3.3,<4)"
+    "markdown (>=3.3,<4)",
+    "wagtail-markdown (==0.13.0)",
 ]
 
 [dependency-groups]
