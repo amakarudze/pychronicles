@@ -559,7 +559,6 @@ license-expression = ">=30,<31"
 packageurl-python = ">=0.11,<2"
 py-serializable = ">=2.1.0,<3"
 sortedcontainers = ">=2.4.0,<3"
-typing_extensions = {version = ">=4.6,<5", markers = "python_version < \"3.13\""}
 
 [package.extras]
 json-validation = ["jsonschema[format-nongpl] (>=4.25,<5)", "referencing (>=0.28.4)"]
@@ -2637,5 +2636,5 @@ h11 = ">=0.9.0,<1"
 
 [metadata]
 lock-version = "2.1"
-python-versions = ">=3.12,<4.0"
-content-hash = "cca32e597d9f54a59af9f3fa6370ed10e931b9a0e095b61dd80b8dac0c4bf249"
+python-versions = ">=3.13,<4.0"
+content-hash = "d93bc1e6a6da5c7a71545580c61ab5d3595b62b21bb93ddcc935f9ba4f9c9cb4"
